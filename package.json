@@ -1,0 +1,79 @@
+{
+  "name": "streamclip-ai",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Локальная монтажная студия для русскоязычных стримов",
+  "author": "StreamClip AI",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "ui": "tsc --noEmit && vite build --base ./",
+    "start": "npm run ui && electron .",
+    "pack": "npm run ui && electron-builder --win nsis --x64",
+    "test": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v && node --test tests/preview.test.cjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "typescript": "~5.9.3",
+    "vite": "7.3.8"
+  },
+  "build": {
+    "appId": "studio.streamclip.desktop",
+    "productName": "StreamClip AI",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/media.cjs",
+      "desktop/preload.cjs",
+      "dist/index.html",
+      "dist/assets/*.css",
+      "dist/assets/*.js",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "Check-StreamClip.cmd",
+        "to": "Check-StreamClip.cmd"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "samples/jump.mp4",
+        "to": "samples/jump.mp4"
+      },
+      {
+        "from": "build/worker/streamclip-worker",
+        "to": "worker"
+      },
+      {
+        "from": "build/media",
+        "to": "media"
+      }
+    ],
+    "artifactName": "StreamClip-AI-Setup-${version}-x64.${ext}",
+    "win": {
+      "icon": "desktop/studio.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "runAfterFinish": false,
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "language": "1049"
+    }
+  }
+}
